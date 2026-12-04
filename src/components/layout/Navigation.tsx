@@ -111,20 +111,25 @@ export default function Navigation({
         observer.disconnect();
       };
     }
-  }, [enableOnePageMode, effectiveItems]);
+  }, [enableOnePageMode, effectiveItems, pathname]);
 
-  const isDesktopItemActive = (item: SiteConfig['navigation'][number]) =>
-    enableOnePageMode
-      ? activeHash === `#${item.target}` || (!activeHash && item.target === 'about')
-      : (item.href === '/'
-        ? pathname === '/'
-        : pathname.startsWith(item.href));
+  const isSectionItem = (item: SiteConfig['navigation'][number]) =>
+    enableOnePageMode && item.type !== 'link';
 
-  const getDesktopItemHref = (item: SiteConfig['navigation'][number]) =>
-    enableOnePageMode ? `/#${item.target}` : item.href;
+  const isItemActive = (item: SiteConfig['navigation'][number]) =>
+    isSectionItem(item)
+      ? pathname === '/' && (activeHash === `#${item.target}` || (!activeHash && item.href === '/'))
+      : (item.href === '/' ? pathname === '/' : pathname.startsWith(item.href));
 
-  const activeItem = effectiveItems.find((item) => isDesktopItemActive(item)) ?? null;
-  const activeHref = activeItem ? getDesktopItemHref(activeItem) : null;
+  const getItemHref = (item: SiteConfig['navigation'][number]) =>
+    isSectionItem(item) && item.href !== '/' ? `/#${item.target}` : item.href;
+
+  const handleItemClick = (item: SiteConfig['navigation'][number]) => {
+    if (isSectionItem(item)) setActiveHash(item.href === '/' ? '' : `#${item.target}`);
+  };
+
+  const activeItem = effectiveItems.find(isItemActive);
+  const activeHref = activeItem ? getItemHref(activeItem) : null;
   const indicatorHref = hoveredHref ?? activeHref;
 
   const measureIndicator = useCallback(() => {
@@ -150,7 +155,7 @@ export default function Navigation({
 
   useEffect(() => {
     measureIndicator();
-  }, [measureIndicator]);
+  }, [measureIndicator, effectiveItems]);
 
   useEffect(() => {
     window.addEventListener('resize', measureIndicator);
@@ -217,16 +222,16 @@ export default function Navigation({
                         />
                       )}
                       {effectiveItems.map((item) => {
-                        const isActive = isDesktopItemActive(item);
-                        const href = getDesktopItemHref(item);
+                        const isActive = isItemActive(item);
+                        const href = getItemHref(item);
 
                         return (
                           <Link
                             key={item.target}
                             href={href}
                             data-nav-href={href}
-                            prefetch={true}
-                            onClick={() => enableOnePageMode && setActiveHash(`#${item.target}`)}
+                            prefetch={item.type !== 'link'}
+                            onClick={() => handleItemClick(item)}
                             onMouseEnter={() => setHoveredHref(href)}
                             className={cn(
                               'relative px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150',
@@ -280,15 +285,8 @@ export default function Navigation({
                 >
                   <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
                     {effectiveItems.map((item, index) => {
-                      const isActive = enableOnePageMode
-                        ? (item.href === '/' ? pathname === '/' && !activeHash : activeHash === `#${item.target}`)
-                        : (item.href === '/'
-                          ? pathname === '/'
-                          : pathname.startsWith(item.href));
-
-                      const href = enableOnePageMode
-                        ? (item.href === '/' ? '/' : `/#${item.target}`)
-                        : item.href;
+                      const isActive = isItemActive(item);
+                      const href = getItemHref(item);
 
                       return (
                         <motion.div
@@ -300,8 +298,8 @@ export default function Navigation({
                           <Disclosure.Button
                             as={Link}
                             href={href}
-                            prefetch={true}
-                            onClick={() => enableOnePageMode && setActiveHash(item.href === '/' ? '' : `#${item.target}`)}
+                            prefetch={item.type !== 'link'}
+                            onClick={() => handleItemClick(item)}
                             className={cn(
                               'block px-3 py-2 rounded-md text-base font-medium transition-all duration-200',
                               isActive

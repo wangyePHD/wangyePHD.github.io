@@ -20,16 +20,17 @@ enable_likes = true
 enable_one_page_mode = true
 
 [i18n]
-enabled = false
-locales = ["en"]
+enabled = true
+locales = ["en", "zh"]
 default_locale = "en"
 mode = "fixed"
 fixed_locale = "en"
-persist = false
-switcher = false
+persist = true
+switcher = true
 
 [i18n.labels]
 en = "English"
+zh = "中文"
 
 [[navigation]]
 title = "About"

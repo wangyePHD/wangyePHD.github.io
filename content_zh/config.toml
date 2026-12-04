@@ -1,0 +1,33 @@
+[site]
+title = "王冶（Ye Wang）"
+description = "王冶，吉林大学人工智能博士，研究方向包括个性化视觉内容创作、风格迁移与图像编辑。"
+last_updated = "2026 年 12 月"
+
+[author]
+name = "王冶"
+title = "博士"
+institution = "吉林大学人工智能学院"
+
+[[navigation]]
+title = "个人简介"
+type = "page"
+target = "about"
+href = "/"
+
+[[navigation]]
+title = "实习经历"
+type = "page"
+target = "internships"
+href = "/internships"
+
+[[navigation]]
+title = "学术论文"
+type = "page"
+target = "publications"
+href = "/publications"
+
+[[navigation]]
+title = "我的空间"
+type = "link"
+target = "my-space"
+href = "/my-space.html"

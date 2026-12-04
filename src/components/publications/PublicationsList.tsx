@@ -173,7 +173,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                                         : "bg-white dark:bg-neutral-800 text-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-700"
                                                 )}
                                             >
-                                                {type.replace('-', ' ')}
+                                                {messages.publications.types[type]}
                                             </button>
                                         ))}
                                     </div>
@@ -251,7 +251,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                                 rel="noopener noreferrer"
                                                 className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white transition-colors"
                                             >
-                                                Paper
+                                                {messages.publications.paper}
                                             </a>
                                         )}
                                         {pub.arxivUrl && (
@@ -271,7 +271,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                                 rel="noopener noreferrer"
                                                 className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white transition-colors"
                                             >
-                                                Project
+                                                {messages.publications.project}
                                             </a>
                                         )}
                                         {pub.datasetUrl && (
@@ -281,7 +281,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                                 rel="noopener noreferrer"
                                                 className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white transition-colors"
                                             >
-                                                Dataset
+                                                {messages.publications.dataset}
                                             </a>
                                         )}
                                         {pub.demoUrl && (
@@ -291,7 +291,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                                 rel="noopener noreferrer"
                                                 className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white transition-colors"
                                             >
-                                                Demo
+                                                {messages.publications.demo}
                                             </a>
                                         )}
                                         {pub.doi && (

@@ -54,6 +54,12 @@
 4. 替换 `images/avatar.jpg` 为你的个人照片
 5. 在浏览器中打开 `index.html` 查看效果
 
+### 中英文主页
+
+- 主页默认显示英文。在桌面或手机导航栏点击「中文」或「English」即可切换，刷新后会记住选择。
+- 英文内容维护在 `content/`，中文内容维护在 `content_zh/`。缺少中文文件时会使用对应的英文文件；论文共用 `content/publications.bib`，保留原始出版信息。
+- 本地预览：安装依赖后运行 `npm run dev`，打开 `http://localhost:3000`。
+
 ### Journal（日记）
 
 1. 在 `journal/entries/` 新建 **`YYYY-MM-DD.md`**，用 Markdown 写正文（可参考 `_template.md`，该文件以下划线开头不会被合并）。
