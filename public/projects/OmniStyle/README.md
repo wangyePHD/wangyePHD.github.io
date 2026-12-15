@@ -24,15 +24,5 @@
 - **数据集**: [下载链接](data/)
 - **预训练模型**: [模型下载](models/)
 
-## 引用
-```bibtex
-@inproceedings{author2022project3,
-  title={项目标题3},
-  author={你的姓名 and 作者1 and 作者2},
-  booktitle={Proceedings of the IEEE International Conference on Computer Vision},
-  year={2022}
-}
-```
-
 ## 联系方式
 如有问题，请联系: your.email@example.com

@@ -24,15 +24,5 @@
 - **数据集**: [下载链接](data/)
 - **预训练模型**: [模型下载](models/)
 
-## 引用
-```bibtex
-@article{author2023project2,
-  title={项目标题2},
-  author={作者1 and 你的姓名 and 作者2},
-  journal={IEEE Transactions on Pattern Analysis and Machine Intelligence},
-  year={2023}
-}
-```
-
 ## 联系方式
 如有问题，请联系: your.email@example.com

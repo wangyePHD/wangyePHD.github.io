@@ -6,6 +6,7 @@ last_updated = "December 2026"
 
 [author]
 name = "Ye Wang"
+alternate_name = "王冶"
 title = "Ph.D."
 institution = "School of Artificial Intelligence, Jilin University"
 avatar = "/me.jpeg"
@@ -13,10 +14,9 @@ avatar = "/me.jpeg"
 [social]
 email = "yewang22@mails.jlu.edu.cn"
 google_scholar = "https://scholar.google.com/citations?user=F3Xye5cAAAAJ&hl=zh-CN&oi=ao"
-github = "https://github.com/StyleX-Research"
+github = "https://github.com/wangyePHD"
 
 [features]
-enable_likes = true
 enable_one_page_mode = true
 
 [i18n]
@@ -39,7 +39,13 @@ target = "about"
 href = "/"
 
 [[navigation]]
-title = "Internships"
+title = "Research"
+type = "section"
+target = "research"
+href = "/#research"
+
+[[navigation]]
+title = "Experience"
 type = "page"
 target = "internships"
 href = "/internships"
@@ -51,7 +57,7 @@ target = "publications"
 href = "/publications"
 
 [[navigation]]
-title = "My Space"
-type = "link"
-target = "my-space"
-href = "/my-space.html"
+title = "Academic Outreach"
+type = "page"
+target = "beyond"
+href = "/beyond"

@@ -12,6 +12,7 @@ export interface SiteConfig {
   };
   author: {
     name: string;
+    alternate_name?: string;
     title: string;
     institution: string;
     avatar: string;
@@ -28,7 +29,6 @@ export interface SiteConfig {
     [key: string]: string | string[] | undefined;
   };
   features: {
-    enable_likes: boolean;
     enable_one_page_mode?: boolean;
   };
   navigation: Array<{

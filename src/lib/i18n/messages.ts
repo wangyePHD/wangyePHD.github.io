@@ -3,10 +3,9 @@ import type { PublicationType } from '@/types/publication';
 export interface LocaleMessages {
   common: {
     all: string;
-    copyToClipboard: string;
   };
   navigation: {
-    openMainMenu: string;
+    menu: string;
   };
   theme: {
     system: string;
@@ -31,6 +30,8 @@ export interface LocaleMessages {
   home: {
     about: string;
     news: string;
+    earlierNews: string;
+    fewerNews: string;
     selectedPublications: string;
     viewAll: string;
   };
@@ -42,7 +43,7 @@ export interface LocaleMessages {
     types: Record<PublicationType, string>;
     noResults: string;
     abstract: string;
-    bibtex: string;
+    summary: string;
     code: string;
     paper: string;
     project: string;
@@ -51,17 +52,15 @@ export interface LocaleMessages {
   };
   footer: {
     lastUpdated: string;
-    builtWithPrism: string;
   };
 }
 
 const en: LocaleMessages = {
   common: {
     all: 'All',
-    copyToClipboard: 'Copy to clipboard',
   },
   navigation: {
-    openMainMenu: 'Open main menu',
+    menu: 'Menu',
   },
   theme: {
     system: 'System',
@@ -86,12 +85,14 @@ const en: LocaleMessages = {
   home: {
     about: 'About',
     news: 'News',
+    earlierNews: 'Earlier news',
+    fewerNews: 'Show less',
     selectedPublications: 'Selected Publications',
     viewAll: 'View All',
   },
   publications: {
     searchPlaceholder: 'Search publications...',
-    filters: 'Filters',
+    filters: 'Search & filter',
     year: 'Year',
     type: 'Type',
     types: {
@@ -107,7 +108,7 @@ const en: LocaleMessages = {
     },
     noResults: 'No publications found matching your criteria.',
     abstract: 'Abstract',
-    bibtex: 'BibTeX',
+    summary: 'Summary',
     code: 'Code',
     paper: 'Paper',
     project: 'Project',
@@ -116,17 +117,15 @@ const en: LocaleMessages = {
   },
   footer: {
     lastUpdated: 'Last updated',
-    builtWithPrism: 'Built with PRISM',
   },
 };
 
 const zh: LocaleMessages = {
   common: {
     all: '全部',
-    copyToClipboard: '复制到剪贴板',
   },
   navigation: {
-    openMainMenu: '打开主菜单',
+    menu: '目录',
   },
   theme: {
     system: '跟随系统',
@@ -151,12 +150,14 @@ const zh: LocaleMessages = {
   home: {
     about: '关于我',
     news: '动态',
+    earlierNews: '更早的动态',
+    fewerNews: '收起动态',
     selectedPublications: '精选论文',
     viewAll: '查看全部',
   },
   publications: {
     searchPlaceholder: '搜索论文...',
-    filters: '筛选',
+    filters: '搜索与筛选',
     year: '年份',
     type: '类型',
     types: {
@@ -172,7 +173,7 @@ const zh: LocaleMessages = {
     },
     noResults: '没有找到符合条件的论文。',
     abstract: '摘要',
-    bibtex: 'BibTeX',
+    summary: '简介',
     code: '代码',
     paper: '论文',
     project: '项目',
@@ -181,7 +182,6 @@ const zh: LocaleMessages = {
   },
   footer: {
     lastUpdated: '最近更新',
-    builtWithPrism: '由 PRISM 构建',
   },
 };
 

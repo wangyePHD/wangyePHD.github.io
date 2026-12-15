@@ -1,22 +1,20 @@
 type = "about"
 title = "个人简介"
 
-[profile]
-research_interests = [
-  "模型后训练",
-  "文生图基础模型",
-  "图像编辑与风格迁移",
-  "理解与生成统一建模"
-]
-
 [[sections]]
-id = "about"
+id = "bio"
 type = "markdown"
 source = "bio.md"
-title = "个人简介"
+
+[[sections]]
+id = "research"
+type = "markdown"
+title = "研究兴趣"
+source = "research.md"
 
 [[sections]]
 id = "news"
 type = "list"
-title = "动态"
+title = "近况"
 source = "news.toml"
+limit = 4

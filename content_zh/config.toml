@@ -5,6 +5,7 @@ last_updated = "2026 年 12 月"
 
 [author]
 name = "王冶"
+alternate_name = "Ye Wang"
 title = "博士"
 institution = "吉林大学人工智能学院"
 
@@ -13,6 +14,12 @@ title = "个人简介"
 type = "page"
 target = "about"
 href = "/"
+
+[[navigation]]
+title = "研究兴趣"
+type = "section"
+target = "research"
+href = "/#research"
 
 [[navigation]]
 title = "实习经历"
@@ -27,7 +34,7 @@ target = "publications"
 href = "/publications"
 
 [[navigation]]
-title = "我的空间"
-type = "link"
-target = "my-space"
-href = "/my-space.html"
+title = "学术分享"
+type = "page"
+target = "beyond"
+href = "/beyond"

@@ -48,7 +48,6 @@ export interface Publication {
   citations?: number;
   impactFactor?: number;
   quartile?: 'Q1' | 'Q2' | 'Q3' | 'Q4';
-  bibtex?: string;
   venue?: string;
   location?: string;
   awards?: string[];
