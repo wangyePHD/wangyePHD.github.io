@@ -15,6 +15,7 @@ avatar = "/me.jpeg"
 email = "yewang22@mails.jlu.edu.cn"
 google_scholar = "https://scholar.google.com/citations?user=F3Xye5cAAAAJ&hl=zh-CN&oi=ao"
 github = "https://github.com/wangyePHD"
+cv = "/profile/Ye_CV.pdf"
 
 [features]
 enable_one_page_mode = true

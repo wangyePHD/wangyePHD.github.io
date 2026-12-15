@@ -73,6 +73,9 @@
   .section-title { @apply font-serif text-primary text-[1.65rem] leading-tight tracking-tight mb-4; }
   .prose-copy { text-wrap: pretty; }
   .prose-copy p + p { margin-top: 0.75rem; }
+  .prose-copy h3 { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 700; color: var(--heading); margin-top: 1.5rem; margin-bottom: 0.35rem; }
+  .prose-copy ul { margin-top: 0.5rem; padding-left: 1.15rem; list-style: disc; display: grid; gap: 0.25rem; }
+  .prose-copy li::marker { color: var(--muted); }
   .prose-copy strong { color: var(--heading); font-weight: 600; }
   .prose-copy a, .profile-links a, .publication-links { color: var(--link); }
   .home-section, .intro > section { border-top: 1px solid var(--rule); padding-top: 1.75rem; }

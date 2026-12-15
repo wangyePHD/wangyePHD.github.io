@@ -11,6 +11,7 @@ interface ProfileProps {
 
 export default function Profile({ author, social, children }: ProfileProps) {
   const links = [
+    ['CV', social.cv],
     ['Google Scholar', social.google_scholar],
     ['GitHub', social.github],
     ['ORCID', social.orcid],

@@ -40,10 +40,10 @@ function PublicationRow({ pub }: { pub: Publication }) {
         <p className="mt-1 text-neutral-600">
           {pub.authors.map((author, index) => (
             <span key={index}>
-              {index > 0 && ', '}
               <span className={author.isHighlighted ? 'inline-block font-semibold text-primary' : 'inline-block'}>
                 {author.name}{author.isCoAuthor && <sup>*</sup>}{author.isCorresponding && <sup>†</sup>}
               </span>
+              {index < pub.authors.length - 1 && ', '}
             </span>
           ))}
         </p>

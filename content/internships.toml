@@ -15,8 +15,8 @@ team = "FireRed Team"
 subtitle = "Research Intern"
 date = "2026.06 - 2026.10"
 image = "/images/xiaohongshu.png"
-content = "Image editing."
-tags = ["Image Editing"]
+content = "Foundation model training for general infographic style transfer."
+tags = ["Data Flywheel", "Single-Dream DiT", "SFT", "DiffusionNFT"]
 
 [[items]]
 title = "Tencent Youtu"

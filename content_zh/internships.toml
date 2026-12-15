@@ -15,8 +15,8 @@ team = "FireRed 团队"
 subtitle = "研究实习生"
 date = "2026.06 – 2026.10"
 image = "/images/xiaohongshu.png"
-content = "研究图像编辑。"
-tags = ["图像编辑"]
+content = "通用信息图风格迁移基座模型训练。"
+tags = ["数据飞轮", "Single-Dream DiT", "SFT", "DiffusionNFT 后训练"]
 
 [[items]]
 title = "腾讯优图"

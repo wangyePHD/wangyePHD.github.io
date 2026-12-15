@@ -1,102 +1,63 @@
-# 个人主页
+# Ye Wang · 个人学术主页
 
-这是一个简洁明了的个人学术主页，采用清晰的结构设计，将个人简介和研究项目分别存储在不同的文件夹中。
+基于 Next.js 15（App Router）+ Tailwind CSS v4 构建的双语个人学术主页，使用静态导出并通过 GitHub Actions 部署到 GitHub Pages。
 
-## 项目结构
+## 本地开发
 
-```
-个人主页/
-├── index.html              # 主页文件
-├── journal.html            # 随笔页（由 GitHub Actions 从 entries/*.md 生成）
-├── journal/
-│   ├── entries/            # 每篇一篇 Markdown：YYYY-MM-DD.md
-│   ├── build_from_md.py    # 合并脚本（CI 自动跑；本地可选）
-│   └── requirements.txt    # Python 依赖（仅 build 用）
-├── .github/workflows/      # CI：push 后更新 journal.html
-├── styles.css              # 样式文件
-├── README.md               # 项目说明
-├── profile/                # 个人简介文件夹
-│   ├── bio.md             # 个人简介
-│   └── cv.md              # 详细简历
-├── images/                 # 图片文件夹
-│   └── avatar.jpg         # 个人头像
-└── projects/              # 论文项目文件夹
-    ├── README.md          # 项目总览
-    ├── project1/          # 项目1
-    │   ├── README.md
-    │   ├── paper.pdf
-    │   ├── fig1.jpg
-    │   └── fig2.jpg
-    ├── project2/          # 项目2
-    │   ├── README.md
-    │   ├── paper.pdf
-    │   ├── fig1.jpg
-    │   └── fig2.jpg
-    └── project3/          # 项目3
-        ├── README.md
-        ├── paper.pdf
-        ├── fig1.jpg
-        └── fig2.jpg
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # 生成静态站点到 out/
 ```
 
-## 特点
+## 目录结构
 
-1. **结构分明**: 个人简介和论文项目分别存储在不同文件夹
-2. **简洁设计**: 采用简洁的视觉设计，不会过于复杂
-3. **响应式布局**: 支持桌面和移动设备
-4. **易于维护**: 清晰的文件结构，便于更新内容
+```
+.
+├── content/                    # 英文内容（默认语言）
+│   ├── config.toml             # 站点/作者/社交链接/导航/i18n 配置
+│   ├── about.toml              # 首页 About 区域包含哪些 section
+│   ├── bio.md                  # 首屏个人简介
+│   ├── research.md             # Research interests
+│   ├── news.toml               # 动态（首页默认显示前 4 条）
+│   ├── internships.toml        # 实习经历（时间轴）
+│   ├── publications.bib        # 论文 BibTeX（中英文共用）
+│   └── beyond.toml / beyond.md # Academic Outreach 等补充内容
+├── content_zh/                 # 中文内容，缺少文件时回退到 content/
+├── src/
+│   ├── app/                    # 页面入口（/ 与 /[slug]）和全局样式
+│   ├── components/             # home / publications / pages / layout / ui
+│   └── lib/                    # 内容读取、BibTeX 解析、i18n、主题/语言 store
+├── public/
+│   ├── images/                 # 头像、实习公司 logo 等
+│   ├── papers/                 # 论文缩略图（bib 中 preview 字段指向这里）
+│   ├── profile/Ye_CV.pdf       # 简历（首屏 CV 链接）
+│   └── projects/               # 论文项目页静态资源
+├── journal/                    # 旧版 journal 源文件（保留）
+└── .github/workflows/deploy.yml # 构建并部署到 GitHub Pages
+```
 
-## 使用方法
+## 常见修改
 
-1. 修改 `index.html` 中的个人信息
-2. 更新 `profile/` 文件夹中的个人简介
-3. 在 `projects/` 文件夹中添加你的研究项目
-4. 替换 `images/avatar.jpg` 为你的个人照片
-5. 在浏览器中打开 `index.html` 查看效果
+- **个人信息 / 社交链接 / CV**：编辑 `content/config.toml` 的 `[social]`（`cv = "/profile/Ye_CV.pdf"`）和 `[site]`、`[author]`。
+- **中英文内容**：英文改 `content/`，中文改 `content_zh/`；未提供中文文件时自动回退英文。论文只维护 `content/publications.bib` 一份。
+- **添加论文**：在 `content/publications.bib` 新增条目。常用字段：
+  - `title` / `author`（作者名后加 `#` 表示共同一作，加 `*` 表示通讯作者；站主姓名自动高亮）
+  - `journal` / `booktitle` / `year` / `month`
+  - `preview = {xxx.png}`（文件放在 `public/papers/`）
+  - `description`（摘要/简介）、`pdf`、`arxiv`、`project`、`dataset`、`demo`、`code`、`contrib`、`keywords`
+  - 预印本用 `@misc`，类型会自动识别为 Preprint
+- **动态**：编辑 `content/news.toml`（及 `content_zh/news.toml`），每条包含 `date`（`YYYY-MM`）和 `content`。
+- **实习经历**：编辑 `content/internships.toml`（及中文版），每条支持 `title`、`team`、`subtitle`、`date`、`image`、`content`、`tags`。
+- **Research / Outreach**：直接修改对应 Markdown 文件。
+- **简历 PDF**：替换 `public/profile/Ye_CV.pdf` 即可。
 
-### 中英文主页
+## 交互与样式
 
-- 主页默认显示英文。在桌面或手机导航栏点击「中文」或「English」即可切换，刷新后会记住选择。
-- 英文内容维护在 `content/`，中文内容维护在 `content_zh/`。缺少中文文件时会使用对应的英文文件；论文共用 `content/publications.bib`，保留原始出版信息。
-- 本地预览：安装依赖后运行 `npm run dev`，打开 `http://localhost:3000`。
+- 默认浅色/深色跟随系统，右上角按钮可在浅色/深色间切换；选择保存在 `localStorage`。
+- 语言选择由 `content/config.toml` 的 `[i18n]` 控制，中文/English 切换结果保存在 `localStorage`。
+- 全局配色变量与内容排版样式在 `src/app/globals.css`。
 
-### Journal（日记）
+## 部署
 
-1. 在 `journal/entries/` 新建 **`YYYY-MM-DD.md`**，用 Markdown 写正文（可参考 `_template.md`，该文件以下划线开头不会被合并）。
-2. **`git push` 到 GitHub** 即可：Actions 会运行 `build_from_md.py`，把各篇按日期**新到旧**写入 `journal.html` 并自动提交（提交说明里带 `[skip ci]`，避免循环触发）。
-3. 若需在本地预览：先 `pip install -r journal/requirements.txt`，再 `python3 journal/build_from_md.py`。
-4. 默认只识别 `YYYY-MM-DD.md`；同一天多篇需改脚本文件名规则。
-
-## 自定义说明
-
-### 修改个人信息
-- 编辑 `index.html` 中的姓名、职位、机构等信息
-- 更新 `profile/bio.md` 和 `profile/cv.md` 中的详细内容
-
-### 添加研究项目
-1. 在 `projects/` 文件夹中创建新的项目文件夹
-2. 添加项目的 `README.md` 文件
-3. 上传论文PDF和项目图片
-4. 在 `index.html` 中添加项目卡片
-
-### 样式自定义
-- 修改 `styles.css` 中的颜色、字体、布局等
-- 支持响应式设计，自动适配不同屏幕尺寸
-
-## 技术栈
-
-- HTML5
-- CSS3
-- 响应式设计
-- 无依赖，纯静态页面
-
-## 浏览器支持
-
-- Chrome (推荐)
-- Firefox
-- Safari
-- Edge
-
-## 许可证
-
-MIT License
+推送 `master` 分支后，`.github/workflows/deploy.yml` 会自动执行 `npm install` + `npm run build`，并将 `out/` 发布到 GitHub Pages（Settings → Pages 需设置为 GitHub Actions）。本地 `out/` 不需要提交。
